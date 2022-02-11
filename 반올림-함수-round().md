@@ -15,3 +15,20 @@ undefined reference to `round'
 ```bash
 gcc -lm <filename>
 ```
+
+그런데 위처럼 옵션을 파일명보다 먼저 적으면 에러가 난다.
+
+```bash
+$ gcc -lm 623.c
+/tmp/ccXFdfem.o: In function `main':
+623.c:(.text+0x80): undefined reference to `round'
+collect2: error: ld returned 1 exit status
+```
+
+옵션 `-lm`을 명령어 제일 마지막에 적으면 에러가 나지 않는다.
+
+```bash
+$ gcc 623.c -lm
+```
+## 참고 링크
+https://stackoverflow.com/questions/54738295/how-to-use-the-round-function-in-c
